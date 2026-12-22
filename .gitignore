@@ -1,0 +1,24 @@
+# Gradle y Android
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Artefactos
+*.apk
+*.aab
+
+# Firma: nunca se sube
+*.jks
+*.keystore
+keystore.properties
+
+# Android Studio
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db
