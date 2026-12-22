@@ -2,13 +2,13 @@
 
 Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Se instala, se abre y se acepta: no necesita ordenador ni restablecer el móvil.
 
-> **Estado:** versión 0.3.0, de desarrollo. Pendiente de probar en un móvil real.
+> **Estado:** versión 0.4.0, de desarrollo. Pendiente de probar en un móvil real.
 
 Compatible con Android 8 (API 26) o superior.
 
 ## Instalación
 
-1. En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-debug-apk`. Es un ZIP con el APK dentro.
+1. En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-release-apk`. Es un ZIP con el APK dentro. No uses `isb-debug-apk`: es solo para pruebas y su firma es pública.
 2. Instala el APK y abre ISB.
 3. Pulsa **Activar bloqueo** y acepta la VPN. Desde ese momento las cuatro redes se quedan sin conexión.
 4. Recomendado: pulsa **Abrir Accesibilidad** y activa ISB, para que además cierre las apps al abrirlas.
@@ -41,6 +41,7 @@ El filtro funciona dentro del móvil. ISB no usa servidores propios, no guarda l
 6. [Arquitectura](docs/06-arquitectura.md)
 7. [Plan de pruebas](docs/07-plan-de-pruebas.md)
 8. [Registro de decisiones](docs/08-decisiones.md)
+9. [Firma de la aplicación](docs/09-firma.md)
 
 El avance de cada commit está en la [bitácora](BITACORA.md).
 

@@ -2,6 +2,20 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 006 - 2026-12-22 - Preparación de la firma privada
+
+**Fase:** 6, cierre (EDT 6.1)
+
+**Hecho**
+
+- GitHub Actions firma `isb-release-apk` con la clave privada del propietario, guardada como secreto (D-12). Si no existe, omite ese paso.
+- Esa versión no es de desarrollo y se rechaza si lleva la firma pública de pruebas.
+- Instrucciones en `docs/09-firma.md`.
+
+**Pruebas:** la firma se comprueba en cada commit con una clave desechable. El resultado está en la pestaña Actions.
+
+**Siguiente paso:** el propietario crea la clave, desinstala la versión de pruebas e instala `isb-release-apk`.
+
 ## 005 - 2026-12-22 - Las consultas permitidas vuelven a Android
 
 **Fase:** 3, corte de conexión

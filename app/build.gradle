@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// La clave de publicación llega por variables de entorno. Ver docs/09-firma.md.
+def releaseKeystore = System.getenv('ISB_KEYSTORE_FILE')
+
 android {
     namespace 'com.eduportela.isb'
     compileSdk 35
@@ -10,18 +13,32 @@ android {
         applicationId 'com.eduportela.isb'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '0.3.0'
+        versionCode 4
+        versionName '0.4.0'
     }
 
     signingConfigs {
         // Clave pública de pruebas: permite actualizar entre APK de desarrollo.
-        // La versión 1.0 se firmará con una clave privada fuera del repositorio.
         debug {
             storeFile file('debug.keystore')
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
+        }
+        release {
+            if (releaseKeystore) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('ISB_KEYSTORE_PASSWORD')
+                keyAlias 'isb'
+                keyPassword System.getenv('ISB_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig releaseKeystore ? signingConfigs.release : null
         }
     }
 

@@ -23,7 +23,7 @@
 | 5.1 | Pruebas automáticas en emulador | `scripts/prueba-emulador.sh` | RF-01, RF-04, RF-05 | Hecho |
 | 5.2 | Pruebas en móvil real | Informe | Todos | Pendiente |
 | **6** | **Cierre** | | | |
-| 6.1 | Firma y versión 1.0 | APK firmado | RNF-08 | Pendiente |
-| 6.2 | Manual de usuario y cierre | Manual e informe final | - | Pendiente |
+| 6.1 | Firma con clave privada | `isb-release-apk` y documento 09 | RNF-08 | Falta crear la clave |
+| 6.2 | Versión 1.0, manual de usuario y cierre | APK, manual e informe final | - | Pendiente |
 
 "Hecho" indica que está programado. La aceptación depende del [plan de pruebas](07-plan-de-pruebas.md).

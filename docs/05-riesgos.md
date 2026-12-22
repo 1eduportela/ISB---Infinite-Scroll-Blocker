@@ -16,7 +16,7 @@ Probabilidad (P) e impacto (I): 1 bajo, 2 medio, 3 alto. Nivel = P x I.
 | R-10 | Una versión nueva de Android cambia estas políticas | 1 | 3 | 3 | Repetir el plan de pruebas antes de actualizar |
 | R-11 | Una app usa direcciones guardadas y sigue conectando | 2 | 2 | 4 | Cierre de apps con accesibilidad |
 | R-12 | En Android 8 y 9 las consultas DNS salen sin cifrar | 1 | 2 | 2 | Limitación documentada |
-| R-13 | La clave de firma de pruebas es pública y permitiría firmar una actualización falsa | 1 | 3 | 3 | Instalar solo APK de este repositorio; clave privada antes de la versión 1.0 |
+| R-13 | La clave de firma de pruebas es pública y permitiría firmar una actualización falsa | 1 | 3 | 3 | Usar solo `isb-release-apk`, firmado con la clave privada (D-12) |
 
 ## Límite conocido
 

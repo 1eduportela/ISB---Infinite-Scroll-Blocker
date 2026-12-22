@@ -29,6 +29,16 @@ jobs:
           name: isb-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 1
+
+      - name: Comprobar la firma de publicación con una clave desechable
+        env:
+          ISB_KEYSTORE_FILE: ${{ runner.temp }}/desechable.jks
+          ISB_KEYSTORE_PASSWORD: desechable
+        run: |
+          keytool -genkeypair -keystore "$ISB_KEYSTORE_FILE" -storetype PKCS12 -storepass "$ISB_KEYSTORE_PASSWORD" -alias isb -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Desechable"
+          ./gradlew assembleRelease
+          bash scripts/huella-firma.sh app/build/outputs/apk/release/app-release.apk
 
   emulator:
     needs: build
@@ -58,3 +68,54 @@ jobs:
           target: google_apis
           arch: x86_64
           script: bash scripts/prueba-emulador.sh app-debug.apk
+
+  # Único trabajo con acceso a la clave privada. No usa acciones de terceros.
+  release:
+    needs: [build, emulator]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Buscar la clave de publicación
+        id: clave
+        env:
+          KEYSTORE: ${{ secrets.ISB_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ISB_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE" ] && [ -n "$PASSWORD" ]; then
+            echo "lista=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lista=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Sin clave de publicación. Pasos en docs/09-firma.md"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.clave.outputs.lista == 'true'
+
+      - uses: actions/setup-java@v4
+        if: steps.clave.outputs.lista == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilar y firmar
+        if: steps.clave.outputs.lista == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ISB_KEYSTORE_BASE64 }}
+          ISB_KEYSTORE_PASSWORD: ${{ secrets.ISB_KEYSTORE_PASSWORD }}
+          ISB_KEYSTORE_FILE: ${{ runner.temp }}/isb-release.jks
+        run: |
+          trap 'rm -f "$ISB_KEYSTORE_FILE"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode --ignore-garbage > "$ISB_KEYSTORE_FILE"
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Huella de la firma
+        if: steps.clave.outputs.lista == 'true'
+        run: bash scripts/huella-firma.sh app/build/outputs/apk/release/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        if: steps.clave.outputs.lista == 'true'
+        with:
+          name: isb-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

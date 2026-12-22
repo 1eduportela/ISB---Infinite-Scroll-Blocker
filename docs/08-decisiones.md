@@ -11,8 +11,9 @@
 | D-07 | Bloquear `googlevideo.com`, aunque YouTube Music deje de funcionar | Es el dominio que sirve los vídeos de YouTube | Confirmada |
 | D-08 | La VPN basta para bloquear; la accesibilidad es un segundo paso recomendado | Un solo toque deja el bloqueo activo, y Android dificulta la accesibilidad en apps de fuera de Play Store | Propuesta |
 | D-09 | VPN con filtro solo de DNS | Menos complejidad y consumo que tratar todo el tráfico | Propuesta |
-| D-10 | Incluir en el repositorio una clave de firma solo para pruebas | Sin ella, cada APK tendría una firma distinta y no se podría actualizar. Es pública, así que no sirve para la versión 1.0 | Propuesta |
+| D-10 | Incluir en el repositorio una clave de firma solo para pruebas | Sin ella, cada APK tendría una firma distinta y no se podría actualizar. Es pública, así que no sirve para el uso diario | Sustituida por D-12 |
 | D-11 | Devolver a Android las consultas permitidas en lugar de enviarlas ISB | Idea del propietario. Conserva el cifrado que Android usaría sin ISB y evita depender de un proveedor externo | Confirmada |
+| D-12 | Firmar los APK de uso diario con una clave privada del propietario, guardada en los secretos de GitHub | La clave de pruebas es pública y permitiría una actualización falsa | Confirmada |
 
 ## Alternativas descartadas
 
