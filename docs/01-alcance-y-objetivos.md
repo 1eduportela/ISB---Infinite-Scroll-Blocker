@@ -6,17 +6,17 @@ Las redes de scroll infinito están a un toque de distancia. Los bloqueadores ha
 
 ## Objetivo general
 
-Impedir el uso de X, Instagram, TikTok y YouTube en un móvil Android, de forma que el bloqueo solo termine al desinstalar ISB.
+Impedir el uso de X, Instagram, TikTok y YouTube en un móvil Android, con una instalación sencilla: instalar, abrir y aceptar.
 
 ## Objetivos específicos
 
 | ID | Objetivo | Se cumple cuando |
 |---|---|---|
-| O1 | Bloquear las apps | Ninguna de las cuatro se puede abrir |
-| O2 | Bloquear la reinstalación | Una red recién instalada queda oculta en 10 segundos o menos |
+| O1 | Bloquear las apps | Se cierran al abrirlas y no cargan contenido nuevo |
+| O2 | Frenar la reinstalación | Al instalar una red, ISB propone desinstalarla y no la deja usar |
 | O3 | Bloquear las webs | Sus dominios no cargan en los navegadores del plan de pruebas |
-| O4 | Resistir la desactivación | No hay forma de desactivar el bloqueo desde ISB ni desde los Ajustes del móvil, salvo desinstalar o restablecer |
-| O5 | Permitir una salida limpia | Al desinstalar, el móvil recupera su estado sin restablecerlo |
+| O4 | No facilitar la desactivación | ISB no ofrece ninguna forma de pausar. Se acepta que Ajustes sí la permite (D-02) |
+| O5 | Permitir una salida limpia | Se desinstala como cualquier app y no deja rastro |
 | O6 | No estorbar | El resto de apps y webs sigue funcionando |
 
 ## Dentro del alcance
@@ -24,7 +24,7 @@ Impedir el uso de X, Instagram, TikTok y YouTube en un móvil Android, de forma 
 - App Android nativa en Java.
 - Bloqueo de las cuatro redes, incluidas sus versiones Lite cuando existan.
 - Filtro DNS local.
-- Pantalla de estado y botón de desinstalación.
+- Pantalla de activación y estado.
 - APK generado por GitHub Actions.
 - Documentación técnica y manual de instalación.
 
@@ -40,19 +40,16 @@ Impedir el uso de X, Instagram, TikTok y YouTube en un móvil Android, de forma 
 ## Supuestos
 
 - Quien instala ISB es dueño del móvil y quiere el bloqueo.
-- Dispone de un ordenador con ADB para la activación inicial.
-- El móvil puede quedarse sin cuentas durante la activación.
 
 ## Restricciones
 
-- Android no permite que una app normal oculte otras. Hace falta ser Device Owner.
+- Android no permite que una app normal oculte otras, impida instalarlas o evite que le quiten permisos. Eso exige Device Owner, descartado en D-02.
 - Solo puede haber una VPN activa por usuario, así que ISB no convive con otra VPN.
-- Un restablecimiento de fábrica elimina ISB. Se mantiene como salida de emergencia.
 
 ## Entregables
 
 1. Código fuente en Java.
 2. APK instalable.
 3. Documentación del proyecto y bitácora.
-4. Manual de instalación, activación y desinstalación.
+4. Manual de instalación y uso.
 5. Informe de pruebas en un móvil real.

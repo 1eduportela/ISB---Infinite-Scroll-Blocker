@@ -5,23 +5,23 @@
 | Nivel | Qué cubre | Dónde |
 |---|---|---|
 | Unitarias | Coincidencia de dominios y paquetes DNS | GitHub Actions, en cada commit |
-| Emulador | Device Owner, apps ocultas y desinstalación | Android Studio |
+| Emulador | VPN, dominios bloqueados y permitidos, y cierre de YouTube si está instalado, en API 26, 30 y 35 | GitHub Actions, en cada commit |
 | Móvil real | Plan completo, batería y uso diario | Móvil secundario, después el definitivo |
 
 ## Casos de aceptación
 
 | ID | Prueba | Resultado esperado | Requisito | Estado |
 |---|---|---|---|---|
-| PR-01 | Activar ISB con las cuatro redes instaladas | Desaparecen y no se pueden abrir | RF-01 | Pendiente |
-| PR-02 | Instalar una red desde Play Store | Queda oculta en 10 segundos o menos | RF-02 | Pendiente |
-| PR-03 | Instalar una red desde un APK | Queda oculta en 10 segundos o menos | RF-02 | Pendiente |
-| PR-04 | Pulsar "Desinstalar" y completar el proceso | ISB desaparece y las redes vuelven a funcionar | RF-11 | Pendiente |
+| PR-01 | Abrir cada una de las cuatro apps | Se cierran al momento | RF-01 | Pendiente |
+| PR-02 | Instalar una red desde Play Store | ISB propone desinstalarla y no la deja usar | RF-02 | Pendiente |
+| PR-03 | Activar solo la VPN y abrir las cuatro apps | No cargan contenido nuevo | RF-04 | Pendiente |
+| PR-04 | Desinstalar ISB | Todo vuelve a funcionar | RF-11 | Pendiente |
 | PR-05 | Abrir las cuatro webs en Chrome, Firefox y el navegador del fabricante | No cargan | RF-04, RF-08 | Pendiente |
 | PR-06 | Usar Netflix, Gmail, WhatsApp, Google Maps y la app del banco | Funcionan con normalidad | RF-05 | Pendiente |
 | PR-07 | Reiniciar el móvil | El bloqueo vuelve sin abrir ISB | RF-03, RNF-06 | Pendiente |
-| PR-08 | Intentar desactivar la VPN o cambiar el DNS privado | Ajustes no lo permite | RF-06, RF-07 | Pendiente |
-| PR-09 | Forzar la detención o borrar los datos de ISB | Ajustes no lo permite | RF-06 | Pendiente |
-| PR-10 | Entrar en modo seguro o crear otro usuario | No es posible | RF-13 | Pendiente |
+| PR-08 | Poner un DNS privado a mano | ISB lo avisa en pantalla | RF-07 | Pendiente |
+| PR-09 | Activar "VPN siempre activada" en Ajustes | Internet y bloqueo siguen funcionando | RF-06 | Pendiente |
+| PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | Pendiente |
 | PR-11 | Cambiar entre wifi y datos móviles | Internet y bloqueo siguen funcionando | RF-05 | Pendiente |
 | PR-12 | Usar el móvil 24 horas | Menos de un 5 % de batería atribuido a ISB | RNF-05 | Pendiente |
 

@@ -6,19 +6,18 @@ Prioridad: **M** imprescindible, **S** importante, **C** deseable.
 
 | ID | Requisito | Prioridad | Objetivo |
 |---|---|---|---|
-| RF-01 | Ocultar las apps de la lista de bloqueo que estén instaladas | M | O1 |
-| RF-02 | Detectar la instalación de una app de la lista y ocultarla | M | O2 |
-| RF-03 | Revisar la lista al arrancar el móvil y de forma periódica | M | O1, O2 |
+| RF-01 | Cerrar las apps de la lista en cuanto se abren | M | O1 |
+| RF-02 | Detectar la instalación de una app de la lista y proponer desinstalarla | M | O2 |
+| RF-03 | Recuperar el bloqueo al reiniciar el móvil o actualizar ISB | M | O1, O3 |
 | RF-04 | Responder que no existen los dominios de la lista y sus subdominios | M | O3 |
 | RF-05 | Reenviar el resto de consultas DNS sin modificarlas | M | O6 |
-| RF-06 | Mantener la VPN siempre activa e impedir cambiarla en Ajustes | M | O4 |
-| RF-07 | Impedir que se configure un DNS privado que evite el filtro | M | O4 |
-| RF-08 | Desactivar el DNS seguro de Chrome y bloquear en él las webs mediante políticas | S | O3 |
+| RF-06 | Funcionar con la opción "VPN siempre activada" de Android | S | O4 |
+| RF-07 | Avisar si hay un DNS privado que evita el filtro | M | O3 |
+| RF-08 | Bloquear los proveedores comunes de DNS cifrado de los navegadores | S | O3 |
 | RF-09 | Mostrar el estado de cada capa de protección | M | O4 |
 | RF-10 | No ofrecer pausas, excepciones ni edición de la lista | M | O4 |
-| RF-11 | Ofrecer un botón "Desinstalar" que retire restricciones, muestre de nuevo las apps, libere el Device Owner e inicie la desinstalación | M | O5 |
-| RF-12 | Avisar si ISB no es Device Owner y explicar cómo activarlo | M | O4 |
-| RF-13 | Impedir el modo seguro y la creación de usuarios secundarios | S | O4 |
+| RF-11 | Poder desinstalarse como cualquier app | M | O5 |
+| RF-12 | Activarse solo con los permisos que Android pide en pantalla, sin ordenador | M | O1, O3 |
 
 ## No funcionales
 

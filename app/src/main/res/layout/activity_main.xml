@@ -17,35 +17,60 @@
             android:textAppearance="@android:style/TextAppearance.Material.Headline" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/development_notice"
-            android:textAppearance="@android:style/TextAppearance.Material.Body1" />
-
-        <TextView
-            style="@style/StatusTitle"
-            android:text="@string/layer_apps" />
-
-        <TextView
             style="@style/StatusValue"
-            android:text="@string/status_not_available" />
+            android:text="@string/intro" />
+
+        <TextView
+            android:id="@+id/private_dns_warning"
+            style="@style/StatusValue"
+            android:textStyle="bold"
+            android:text="@string/private_dns_warning"
+            android:visibility="gone" />
 
         <TextView
             style="@style/StatusTitle"
             android:text="@string/layer_web" />
 
         <TextView
+            android:id="@+id/status_web"
             style="@style/StatusValue"
-            android:text="@string/status_not_available" />
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/StatusValue"
+            android:text="@string/layer_web_help" />
+
+        <Button
+            android:id="@+id/button_web"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/activate_web" />
 
         <TextView
             style="@style/StatusTitle"
-            android:text="@string/layer_owner" />
+            android:text="@string/layer_apps" />
 
         <TextView
-            android:id="@+id/status_owner"
-            style="@style/StatusValue" />
+            android:id="@+id/status_apps"
+            style="@style/StatusValue"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/StatusValue"
+            android:text="@string/layer_apps_help" />
+
+        <Button
+            android:id="@+id/button_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/activate_apps" />
+
+        <TextView
+            android:id="@+id/restricted_help"
+            style="@style/StatusValue"
+            android:text="@string/restricted_help" />
 
         <TextView
             android:id="@+id/device_info"

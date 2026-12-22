@@ -4,19 +4,19 @@ El ritmo lo marcan las revisiones y las pruebas en el móvil, por lo que se plan
 
 | Hito | Fase EDT | Depende de | Criterio de salida | Estado |
 |---|---|---|---|---|
-| H1 Planificación aprobada | 1 | - | Decisión D-02 confirmada | En curso |
-| H2 Primer APK | 2 | - | GitHub Actions genera un APK que abre | En curso |
-| H3 Apps bloqueadas | 3 | H1, H2 | Pasan PR-01 a PR-04 | Pendiente |
-| H4 Webs bloqueadas | 4 | H2 | Pasan PR-05 y PR-06 | Pendiente |
-| H5 Bloqueo protegido | 5 | H3, H4 | Pasan PR-07 a PR-10 | Pendiente |
-| H6 Versión 1.0 | 6 | H5 | Plan de pruebas completo en un móvil real | Pendiente |
+| H1 Planificación aprobada | 1 | - | Decisión D-02 confirmada | Hecho |
+| H2 Primer APK | 2 | - | GitHub Actions genera un APK | Hecho |
+| H3 Conexión cortada | 3 | H2 | Pasan PR-05 y PR-06 en emulador | En curso |
+| H4 Apps bloqueadas | 4 | H2 | Pasa PR-01 en emulador | En curso |
+| H5 Validación en móvil | 5 | H3, H4 | Plan de pruebas completo en el móvil real | Pendiente |
+| H6 Versión 1.0 | 6 | H5 | APK firmado y manual | Pendiente |
 
 ```mermaid
 flowchart LR
-    H1[H1 Planificación] --> H3[H3 Apps]
+    H1[H1 Planificación] --> H3[H3 Conexión]
     H2[H2 Primer APK] --> H3
-    H2 --> H4[H4 Webs]
-    H3 --> H5[H5 Protección]
+    H2 --> H4[H4 Apps]
+    H3 --> H5[H5 Móvil real]
     H4 --> H5
     H5 --> H6[H6 Versión 1.0]
 ```

@@ -2,6 +2,25 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 003 - 2026-12-22 - Primer bloqueo funcional
+
+**Fase:** 3, corte de conexión, y 4, bloqueo de apps
+
+**Cambio de alcance:** se descarta Device Owner (D-02). El propietario prefiere instalar y que funcione, aunque el bloqueo se pueda quitar desde Ajustes.
+
+**Hecho**
+
+- VPN local que corta los dominios de X, Instagram, TikTok y YouTube.
+- Cierre de las cuatro apps al abrirse y aviso para desinstalarlas si se instalan.
+- Recuperación automática al reiniciar el móvil.
+- Pantalla con los dos pasos de activación.
+- Prueba automática en emuladores con Android 8, 11 y 15.
+- Documentación adaptada al nuevo alcance.
+
+**Pruebas:** 7 pruebas unitarias superadas. El resultado de los emuladores está en la pestaña Actions.
+
+**Siguiente paso:** probar en el móvil real (EDT 5.2).
+
 ## 002 - 2026-12-22 - Base del proyecto Android
 
 **Fase:** 2, base del proyecto (EDT 2.1 y 2.2, y primera parte de 2.3)

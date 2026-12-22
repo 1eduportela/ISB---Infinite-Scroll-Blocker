@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ISB</string>
-    <string name="development_notice">Versión de desarrollo. Todavía no bloquea nada.</string>
-    <string name="layer_apps">Bloqueo de apps</string>
-    <string name="layer_web">Bloqueo de webs</string>
-    <string name="layer_owner">Device Owner</string>
-    <string name="status_not_available">Aún no disponible en esta versión</string>
+    <string name="intro">Bloquea X, Instagram, TikTok y YouTube en este móvil.</string>
+    <string name="layer_web">1. Cortar la conexión</string>
+    <string name="layer_web_help">Android te pedirá aceptar una VPN. Es local: tu navegación no pasa por ningún servidor de ISB.</string>
+    <string name="activate_web">Activar bloqueo</string>
+    <string name="layer_apps">2. Cerrar las apps</string>
+    <string name="layer_apps_help">Usa el servicio de accesibilidad para detectar cuándo se abre una de las cuatro redes, cerrarla y proponerte desinstalarla si se instala. No lee la pantalla ni recoge datos.</string>
+    <string name="activate_apps">Abrir Accesibilidad</string>
+    <string name="restricted_help">Si Android dice que es un ajuste restringido: Ajustes &gt; Aplicaciones &gt; ISB &gt; menú ⋮ &gt; Permitir ajustes restringidos. Después, vuelve a intentarlo.</string>
+    <string name="private_dns_warning">Tienes un DNS privado que se salta el bloqueo. Ponlo en Automático en los ajustes de red.</string>
     <string name="status_active">Activo</string>
     <string name="status_inactive">No activo</string>
     <string name="device_info">ISB %1$s · Android %2$s (API %3$d)</string>
+    <string name="channel_status">Estado del bloqueo</string>
+    <string name="notification_title">Bloqueo activo</string>
+    <string name="app_blocked">Bloqueado por ISB</string>
+    <string name="accessibility_label">ISB: cerrar redes sociales</string>
+    <string name="accessibility_description">Cierra X, Instagram, TikTok y YouTube cuando se abren. No lee la pantalla ni recoge datos.</string>
 </resources>
