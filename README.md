@@ -2,7 +2,7 @@
 
 Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Se instala, se abre y se acepta: no necesita ordenador ni restablecer el móvil.
 
-> **Estado:** versión 0.4.0. Supera las pruebas automáticas en Android 8, 11 y 15. La validación en un móvil real está en curso.
+> **Estado:** versión 0.4.0. Supera las pruebas automáticas en Android 8, 11 y 15. Funciona en un móvil real con Android 15; faltan algunas pruebas para la 1.0.
 
 Compatible con Android 8 (API 26) o superior.
 

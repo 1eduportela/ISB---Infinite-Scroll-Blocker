@@ -7,8 +7,8 @@ El ritmo lo marcan las revisiones y las pruebas en el móvil, por lo que se plan
 | H1 Planificación aprobada | 1 | - | Decisión D-02 confirmada | Hecho |
 | H2 Primer APK | 2 | - | GitHub Actions genera un APK | Hecho |
 | H3 Conexión cortada | 3 | H2 | Pasan PR-05 y PR-06 en emulador | Hecho en lo automatizado: dominios bloqueados y permitidos |
-| H4 Apps bloqueadas | 4 | H2 | Pasa PR-01 en emulador | En curso: falta demostrar que la app llega a abrirse |
-| H5 Validación en móvil | 5 | H3, H4 | Plan de pruebas completo en el móvil real | En curso |
+| H4 Apps bloqueadas | 4 | H2 | Pasa PR-01 en emulador | Hecho: confirmado en el móvil real |
+| H5 Validación en móvil | 5 | H3, H4 | Plan de pruebas completo en el móvil real | En curso: bloqueo confirmado, faltan casos |
 | H6 Versión 1.0 | 6 | H5 | APK firmado y manual | Pendiente |
 
 ```mermaid

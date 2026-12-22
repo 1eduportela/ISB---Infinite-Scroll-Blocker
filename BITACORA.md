@@ -2,6 +2,20 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 008 - 2026-12-22 - Bloqueo confirmado en el móvil real
+
+**Fase:** 5, pruebas
+
+**Hecho**
+
+- El propietario confirma que ISB funciona en su móvil con Android 15.
+- Cerrada la incidencia de accesibilidad de la entrada 007.
+- Actualizados el plan de pruebas y el cronograma.
+
+**Pruebas:** superadas PR-01 y PR-07; PR-05 y PR-06, a falta de detalle. Las demás siguen pendientes.
+
+**Siguiente paso:** 24 horas de uso normal (PR-12) y el resto de casos antes de la versión 1.0.
+
 ## 007 - 2026-12-22 - Seguridad y lecciones aprendidas
 
 **Fase:** 1, gestión, y 5, pruebas

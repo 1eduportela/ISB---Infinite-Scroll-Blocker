@@ -12,13 +12,13 @@
 
 | ID | Prueba | Resultado esperado | Requisito | Estado |
 |---|---|---|---|---|
-| PR-01 | Abrir cada una de las cuatro apps | Se cierran al momento | RF-01 | Pendiente |
+| PR-01 | Abrir cada una de las cuatro apps | Se cierran al momento | RF-01 | Superada según el propietario |
 | PR-02 | Instalar una red desde Play Store | ISB propone desinstalarla y no la deja usar | RF-02 | Pendiente |
 | PR-03 | Activar solo la VPN y abrir las cuatro apps | No cargan contenido nuevo | RF-04 | Pendiente |
 | PR-04 | Desinstalar ISB | Todo vuelve a funcionar | RF-11 | Pendiente |
-| PR-05 | Abrir las cuatro webs en Chrome, Firefox y el navegador del fabricante | No cargan | RF-04, RF-08 | Pendiente |
-| PR-06 | Usar Netflix, Gmail, WhatsApp, Google Maps y la app del banco | Funcionan con normalidad | RF-05 | Pendiente |
-| PR-07 | Reiniciar el móvil | El bloqueo vuelve sin abrir ISB | RF-03, RNF-06 | Pendiente |
+| PR-05 | Abrir las cuatro webs en Chrome, Firefox y el navegador del fabricante | No cargan | RF-04, RF-08 | Superada según el propietario; falta anotar qué navegadores |
+| PR-06 | Usar Netflix, Gmail, WhatsApp, Google Maps y la app del banco | Funcionan con normalidad | RF-05 | Sin problemas según el propietario; falta anotar qué apps |
+| PR-07 | Reiniciar el móvil | El bloqueo vuelve sin abrir ISB | RF-03, RNF-06 | Superada según el propietario |
 | PR-08 | Poner un DNS privado a mano | ISB lo avisa en pantalla | RF-07 | Pendiente |
 | PR-09 | Activar "VPN siempre activada" en Ajustes | Internet y bloqueo siguen funcionando | RF-06 | Pendiente |
 | PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | **No superada:** hizo falta ayuda para descargar, instalar y activar accesibilidad |
@@ -26,7 +26,7 @@
 | PR-12 | Usar el móvil 24 horas | Menos de un 5 % de batería atribuido a ISB | RNF-05 | Pendiente |
 | PR-13 | Usar una red cuyo DNS admite cifrado, con ISB activa | Las consultas permitidas salen cifradas | RF-05 | Pendiente |
 
-"Pendiente" se refiere al móvil real.
+Estados del móvil real: Android 15, 2026-12-22. El propietario comunicó que lo había probado todo y funcionaba, sin detallar cada caso. Siguen pendientes los que no se le habían pedido o necesitan más tiempo.
 
 ## Resultados automáticos de la versión 0.4.0
 

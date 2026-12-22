@@ -22,7 +22,7 @@
 | 4.2 | Aviso de desinstalación al instalar una red | `AppBlockerService` | RF-02 | Hecho |
 | **5** | **Pruebas** | | | |
 | 5.1 | Pruebas automáticas en emulador | `scripts/prueba-emulador.sh` | RF-01, RF-04, RF-05 | Hecho |
-| 5.2 | Pruebas en móvil real | Informe | Todos | Pendiente |
+| 5.2 | Pruebas en móvil real | Informe | Todos | En curso |
 | **6** | **Cierre** | | | |
 | 6.1 | Firma con clave privada | `isb-release-apk` y documento 09 | RNF-08 | Hecho |
 | 6.2 | Versión 1.0, manual de usuario y cierre | APK, manual e informe final | - | Pendiente |
