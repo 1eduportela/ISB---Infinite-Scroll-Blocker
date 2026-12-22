@@ -1,38 +1,27 @@
 # 6. Arquitectura
 
-Diseño previsto. Se ajustará con lo que se aprenda en las pruebas.
-
 ## Componentes
 
 ```mermaid
 flowchart TD
-    UI[MainActivity<br>estado y desinstalar] --> PM[PolicyManager]
-    AR[AdminReceiver<br>Device Owner] --> PM
-    BR[BootReceiver] --> PM
-    JOB[ReviewJob<br>revisión periódica] --> PM
-    VPN[DnsVpnService] --> PKG[PackageWatcher<br>instalaciones]
-    PKG --> PM
-    PM --> BL[BlockList]
-    VPN --> DF[DomainFilter]
+    UI[MainActivity<br>activación y estado] --> VPN[DnsVpnService<br>filtro DNS]
+    BR[BootReceiver<br>reinicio y actualización] --> VPN
+    UI -.abre Ajustes.-> ACC[AppBlockerService<br>cierre de apps]
     VPN --> DNS[DnsPacket]
-    DF --> BL
-    PM --> DPM[DevicePolicyManager de Android]
+    VPN --> BL[BlockList]
+    ACC --> BL
 ```
 
 | Componente | Responsabilidad |
 |---|---|
-| `BlockList` | Única fuente de paquetes y dominios bloqueados |
-| `AdminReceiver` | Recibe la activación como Device Owner |
-| `PolicyManager` | Aplica y retira todas las políticas |
-| `PackageWatcher` | Detecta apps instaladas mientras el servicio está vivo |
-| `ReviewJob` | Revisa cada 15 minutos por si se perdió un aviso |
-| `BootReceiver` | Aplica las políticas al arrancar |
-| `DnsVpnService` | Recibe las consultas DNS y decide si las responde o las reenvía |
-| `DnsPacket` | Lee consultas y construye respuestas DNS |
-| `DomainFilter` | Decide si un dominio está bloqueado |
-| `MainActivity` | Muestra el estado e inicia la desinstalación |
+| `BlockList` | Única fuente de apps y dominios bloqueados |
+| `DnsPacket` | Lee consultas DNS y construye respuestas |
+| `DnsVpnService` | Recibe las consultas y decide si las bloquea o las reenvía |
+| `AppBlockerService` | Cierra las redes al abrirse y propone desinstalarlas al instalarse |
+| `BootReceiver` | Recupera el filtro al reiniciar o actualizar |
+| `MainActivity` | Pide los permisos y muestra el estado |
 
-`BlockList`, `DnsPacket` y `DomainFilter` no dependen de Android, así que se prueban sin emulador.
+`BlockList` y `DnsPacket` no dependen de Android, así que se prueban sin emulador.
 
 ## Flujo de una consulta DNS
 
@@ -44,27 +33,14 @@ flowchart TD
 
 ## Notas de diseño
 
-- **Detección de instalaciones:** desde Android 8, `PACKAGE_ADDED` no llega a receptores declarados en el manifiesto. Se registra en tiempo de ejecución desde el servicio, y `ReviewJob` cubre los huecos.
-- **VPN siempre activa sin modo estricto:** el modo que bloquea conexiones fuera de la VPN cortaría internet, porque ISB solo encamina el DNS. Por eso se fija con `lockdownEnabled = false`.
-- **DNS privado:** se fija el modo automático y se impide cambiarlo con `DISALLOW_CONFIG_PRIVATE_DNS`. Ambas opciones existen desde Android 10. Android 8 no tiene este ajuste y en Android 9 no se puede fijar (R-11).
-- **Restablecimiento de fábrica:** no se restringe.
-
-## Activación
-
-```
-adb shell dpm set-device-owner com.eduportela.isb/.AdminReceiver
-```
-
-## Desinstalación
-
-1. Pedir confirmación.
-2. Mostrar de nuevo las apps ocultas.
-3. Retirar restricciones, políticas de Chrome y VPN siempre activa.
-4. Liberar el Device Owner.
-5. Abrir la desinstalación de Android.
-
-Si se cancela el último paso, el bloqueo ya no está activo. La pantalla de estado lo indicará y solo ofrecerá terminar de desinstalar.
+- **IPv6:** Android corta la familia IP que la VPN no menciona. Se permite de forma explícita con `allowFamily`.
+- **ISB fuera de su propia VPN:** se excluye con `addDisallowedApplication` para llegar al DNS real de la red.
+- **"Bloquear conexiones sin VPN" debe quedar desactivado:** esa opción de Ajustes cortaría internet, porque ISB solo encamina el DNS. "VPN siempre activada" sí se puede usar.
+- **DNS privado:** en modo automático, Android vuelve al DNS normal porque el filtro no admite el cifrado. Si se elige un proveedor a mano, evita el filtro, y la pantalla lo avisa.
+- **DNS cifrado del navegador:** se bloquean los proveedores más comunes y se responde a Firefox con su señal para no activarlo solo.
+- **Detección de instalaciones:** desde Android 8, `PACKAGE_ADDED` no llega a receptores del manifiesto. Lo registra `AppBlockerService` mientras está activo.
+- **Accesibilidad mínima:** solo recibe avisos de las apps de `BlockList` y tiene desactivada la lectura de pantalla (`canRetrieveWindowContent="false"`).
 
 ## Privacidad
 
-Las consultas se tratan en memoria y no se guardan. Las permitidas llegan al mismo DNS que usaría el móvil sin ISB.
+Las consultas se tratan en memoria y no se guardan ni se registran. Las permitidas llegan al mismo DNS que usaría el móvil sin ISB.

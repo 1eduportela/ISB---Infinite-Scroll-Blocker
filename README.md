@@ -1,33 +1,35 @@
 # ISB - Infinite Scroll Blocker
 
-Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Bloquea sus apps, su reinstalación y sus webs. No tiene pausas ni excepciones: la única salida prevista es desinstalar ISB.
+Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Se instala, se abre y se acepta: no necesita ordenador ni restablecer el móvil.
 
-> **Estado:** fase 2, base del proyecto. La app muestra su estado, pero todavía no bloquea nada.
+> **Estado:** versión 0.2.0, de desarrollo. Pendiente de probar en un móvil real.
 
 Compatible con Android 8 (API 26) o superior.
 
-## Cómo funcionará
+## Instalación
+
+1. En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-debug-apk`. Es un ZIP con el APK dentro.
+2. Instala el APK y abre ISB.
+3. Pulsa **Activar bloqueo** y acepta la VPN. Desde ese momento las cuatro redes se quedan sin conexión.
+4. Recomendado: pulsa **Abrir Accesibilidad** y activa ISB, para que además cierre las apps al abrirlas.
+
+En Android 13 o superior, el paso 4 puede mostrar "Ajuste restringido". Ve a Ajustes > Aplicaciones > ISB > menú ⋮ > **Permitir ajustes restringidos** y repítelo.
+
+## Cómo funciona
 
 | Capa | Qué hace | Mecanismo de Android |
 |---|---|---|
-| Apps | Oculta las redes instaladas | `DevicePolicyManager.setApplicationHidden` |
-| Instalación | Vuelve a ocultarlas si se reinstalan | Detección de `PACKAGE_ADDED` y revisión periódica |
-| Web | Impide resolver sus dominios | `VpnService` local con filtro DNS |
-| Protección | Evita que se desactive el bloqueo | Device Owner y restricciones de usuario |
+| Conexión | Impide encontrar los servidores de las redes, en web y en app | `VpnService` local con filtro DNS |
+| Apps | Las cierra al abrirse y propone desinstalarlas si se instalan | `AccessibilityService` |
 
-El filtro funciona dentro del móvil. ISB no usa servidores propios ni envía datos de navegación a sus autores.
+El filtro funciona dentro del móvil. ISB no usa servidores propios, no guarda las webs consultadas y no puede leer la pantalla.
 
-## Antes de instalar
+## Límites
 
-- ISB necesita ser **Device Owner**. Se activa por ADB desde un ordenador y el móvil no puede tener cuentas configuradas, lo que suele obligar a restablecerlo de fábrica.
-- Haz una copia de seguridad antes.
-- Prueba primero en un emulador o en un móvil secundario.
-
-## Descargar el APK de pruebas
-
-En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-debug-apk`. Es un ZIP con el APK dentro.
-
-Para compilarlo en tu ordenador: `./gradlew assembleDebug`, con JDK 17 y el SDK de Android.
+- ISB no ofrece pausas, pero **se puede desactivar desde los Ajustes de Android**. Es el precio de una instalación sencilla (decisión D-02).
+- No impide pulsar "Instalar" en Play Store. Si se instala una red, propone desinstalarla y no la deja usar.
+- No funciona a la vez que otra VPN.
+- YouTube Music y los vídeos de YouTube incrustados en otras webs dejan de funcionar.
 
 ## Documentación
 
@@ -47,6 +49,7 @@ El avance de cada commit está en la [bitácora](BITACORA.md).
 - Cada commit añade su entrada en `BITACORA.md`.
 - Los mensajes siguen el formato `tipo: descripción`, con los tipos `docs`, `feat`, `fix`, `test`, `build` y `refactor`.
 - Un cambio de alcance actualiza también los requisitos, la EDT y el registro de decisiones.
+- Para compilar en tu ordenador: `./gradlew assembleDebug`, con JDK 17 y el SDK de Android.
 
 ## Licencia
 

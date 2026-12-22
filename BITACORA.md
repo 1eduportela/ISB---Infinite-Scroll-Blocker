@@ -2,6 +2,19 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 004 - 2026-12-22 - Corrección de la compilación
+
+**Fase:** 5, pruebas
+
+**Hecho**
+
+- El análisis de código rechazaba el tipo de servicio de la VPN. Android lo admite en apps de VPN autorizadas, así que se marca como excepción en el manifiesto.
+- README y arquitectura adaptados al alcance sin Device Owner, que faltaban en la entrada 003.
+
+**Pruebas:** la compilación de la entrada 003 falló y no generó APK. El resultado de esta está en la pestaña Actions.
+
+**Siguiente paso:** probar en el móvil real (EDT 5.2).
+
 ## 003 - 2026-12-22 - Primer bloqueo funcional
 
 **Fase:** 3, corte de conexión, y 4, bloqueo de apps
