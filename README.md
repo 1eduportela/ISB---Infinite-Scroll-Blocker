@@ -2,18 +2,33 @@
 
 Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Se instala, se abre y se acepta: no necesita ordenador ni restablecer el móvil.
 
-> **Estado:** versión 0.4.0, de desarrollo. Pendiente de probar en un móvil real.
+> **Estado:** versión 0.4.0. Supera las pruebas automáticas en Android 8, 11 y 15. La validación en un móvil real está en curso.
 
 Compatible con Android 8 (API 26) o superior.
 
 ## Instalación
 
-1. En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-release-apk`. Es un ZIP con el APK dentro. No uses `isb-debug-apk`: es solo para pruebas y su firma es pública.
-2. Instala el APK y abre ISB.
+1. En el navegador, con la sesión de GitHub iniciada, abre **Actions**, entra en la última ejecución correcta de `main` y toca **isb-release-apk**, al final de la página. Es un ZIP con el APK dentro. No uses `isb-debug-apk`: es solo para pruebas y su firma es pública.
+2. Instala `app-release.apk` y abre ISB. Play Protect puede avisar por no venir de Play Store: **Más detalles > Instalar de todas formas**.
 3. Pulsa **Activar bloqueo** y acepta la VPN. Desde ese momento las cuatro redes se quedan sin conexión.
 4. Recomendado: pulsa **Abrir Accesibilidad** y activa ISB, para que además cierre las apps al abrirlas.
 
-En Android 13 o superior, el paso 4 puede mostrar "Ajuste restringido". Ve a Ajustes > Aplicaciones > ISB > menú ⋮ > **Permitir ajustes restringidos** y repítelo.
+Las versiones siguientes se instalan encima, sin desinstalar.
+
+**Si Accesibilidad no se deja activar** (Android 13 o superior): inténtalo una vez, cierra el aviso, ve a Ajustes > Aplicaciones > ISB > menú ⋮ > **Permitir ajustes restringidos** y repítelo. Hay más soluciones en las [lecciones aprendidas](docs/11-lecciones-aprendidas.md).
+
+## Seguridad
+
+ISB está hecha para hacer poco y poder comprobarse:
+
+- **No ve tus contraseñas ni tus mensajes.** Solo recibe consultas DNS, es decir, nombres de webs. El resto del tráfico va directo de cada app a su servidor.
+- **No tiene servidores ni recoge datos.** Tampoco guarda las webs consultadas.
+- **No lee la pantalla.** La accesibilidad solo le avisa cuando se abre una de las cuatro redes.
+- **Respeta el cifrado del DNS.** Desde Android 10 devuelve a Android todo lo que no bloquea, para que lo trate como siempre.
+- **Está firmada con una clave privada**, así que nadie más puede publicar una actualización válida.
+- **El código es público** y se puede revisar.
+
+No ha pasado una auditoría independiente y ninguna app elimina todos los riesgos. Los límites, los permisos y la huella de la firma están en [Seguridad](docs/10-seguridad.md).
 
 ## Cómo funciona
 
@@ -29,6 +44,8 @@ El filtro funciona dentro del móvil. ISB no usa servidores propios, no guarda l
 - ISB no ofrece pausas, pero **se puede desactivar desde los Ajustes de Android**. Es el precio de una instalación sencilla (decisión D-02).
 - No impide pulsar "Instalar" en Play Store. Si se instala una red, propone desinstalarla y no la deja usar.
 - No funciona a la vez que otra VPN.
+- "Bloquear conexiones sin VPN", en los ajustes de Android, debe quedar desactivado: con ISB cortaría internet.
+- Un DNS privado elegido a mano evita el bloqueo. ISB lo avisa.
 - YouTube Music y los vídeos de YouTube incrustados en otras webs dejan de funcionar.
 
 ## Documentación
@@ -42,6 +59,8 @@ El filtro funciona dentro del móvil. ISB no usa servidores propios, no guarda l
 7. [Plan de pruebas](docs/07-plan-de-pruebas.md)
 8. [Registro de decisiones](docs/08-decisiones.md)
 9. [Firma de la aplicación](docs/09-firma.md)
+10. [Seguridad](docs/10-seguridad.md)
+11. [Lecciones aprendidas](docs/11-lecciones-aprendidas.md)
 
 El avance de cada commit está en la [bitácora](BITACORA.md).
 

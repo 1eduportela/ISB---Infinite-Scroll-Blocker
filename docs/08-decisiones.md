@@ -14,6 +14,7 @@
 | D-10 | Incluir en el repositorio una clave de firma solo para pruebas | Sin ella, cada APK tendría una firma distinta y no se podría actualizar. Es pública, así que no sirve para el uso diario | Sustituida por D-12 |
 | D-11 | Devolver a Android las consultas permitidas en lugar de enviarlas ISB | Idea del propietario. Conserva el cifrado que Android usaría sin ISB y evita depender de un proveedor externo | Confirmada |
 | D-12 | Firmar los APK de uso diario con una clave privada del propietario, guardada en los secretos de GitHub | La clave de pruebas es pública y permitiría una actualización falsa | Confirmada |
+| D-13 | Publicar los APK en Releases | Descarga directa desde el móvil, sin ZIP ni inicio de sesión. Serían públicos, como el repositorio | **Pendiente de confirmar** |
 
 ## Alternativas descartadas
 

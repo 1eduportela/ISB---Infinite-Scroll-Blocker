@@ -6,7 +6,8 @@
 | 1.1 | Alcance, objetivos y requisitos | Documentos 01 y 02 | - | Hecho |
 | 1.2 | EDT, cronograma y riesgos | Documentos 03, 04 y 05 | - | Hecho |
 | 1.3 | Diseño técnico y decisiones | Documentos 06 y 08 | - | Hecho |
-| 1.4 | Bitácora | `BITACORA.md`, en cada commit | - | Continuo |
+| 1.4 | Seguridad y lecciones aprendidas | Documentos 10 y 11 | RNF-03, RNF-04 | Continuo |
+| 1.5 | Bitácora | `BITACORA.md`, en cada commit | - | Continuo |
 | **2** | **Base del proyecto** | | | |
 | 2.1 | Proyecto Android en Java con Gradle | App que compila | RNF-01, RNF-02 | Hecho |
 | 2.2 | Integración continua | APK de cada commit | RNF-07 | Hecho |
@@ -23,7 +24,7 @@
 | 5.1 | Pruebas automáticas en emulador | `scripts/prueba-emulador.sh` | RF-01, RF-04, RF-05 | Hecho |
 | 5.2 | Pruebas en móvil real | Informe | Todos | Pendiente |
 | **6** | **Cierre** | | | |
-| 6.1 | Firma con clave privada | `isb-release-apk` y documento 09 | RNF-08 | Falta crear la clave |
+| 6.1 | Firma con clave privada | `isb-release-apk` y documento 09 | RNF-08 | Hecho |
 | 6.2 | Versión 1.0, manual de usuario y cierre | APK, manual e informe final | - | Pendiente |
 
 "Hecho" indica que está programado. La aceptación depende del [plan de pruebas](07-plan-de-pruebas.md).

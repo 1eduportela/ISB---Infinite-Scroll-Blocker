@@ -2,6 +2,25 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 007 - 2026-12-22 - Seguridad y lecciones aprendidas
+
+**Fase:** 1, gestión, y 5, pruebas
+
+**Hecho**
+
+- Nuevo documento de seguridad: medidas, permisos, límites y huella de la firma. Resumen en el README.
+- Nuevo documento de lecciones aprendidas, con los problemas de instalación en Android 15 y su solución.
+- El propietario creó la clave privada y GitHub generó el primer `isb-release-apk` (0.4.0) con ella.
+- Actualizados el plan de pruebas, los riesgos, la EDT y el cronograma.
+
+**Pruebas:** la 0.4.0 supera las pruebas automáticas en Android 8, 11 y 15. En el móvil real faltan resultados.
+
+**Incidencia abierta:** accesibilidad no se deja activar en el móvil del propietario tras la reinstalación. Causa probable: ajuste restringido de Android.
+
+**Pendiente de decidir:** publicar los APK en Releases (D-13).
+
+**Siguiente paso:** resolver la incidencia y completar las pruebas en el móvil real.
+
 ## 006 - 2026-12-22 - Preparación de la firma privada
 
 **Fase:** 6, cierre (EDT 6.1)

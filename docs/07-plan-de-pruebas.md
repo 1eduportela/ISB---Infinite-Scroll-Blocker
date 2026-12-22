@@ -21,10 +21,24 @@
 | PR-07 | Reiniciar el móvil | El bloqueo vuelve sin abrir ISB | RF-03, RNF-06 | Pendiente |
 | PR-08 | Poner un DNS privado a mano | ISB lo avisa en pantalla | RF-07 | Pendiente |
 | PR-09 | Activar "VPN siempre activada" en Ajustes | Internet y bloqueo siguen funcionando | RF-06 | Pendiente |
-| PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | Pendiente |
+| PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | **No superada:** hizo falta ayuda para descargar, instalar y activar accesibilidad |
 | PR-11 | Cambiar entre wifi y datos móviles | Internet y bloqueo siguen funcionando | RF-05 | Pendiente |
 | PR-12 | Usar el móvil 24 horas | Menos de un 5 % de batería atribuido a ISB | RNF-05 | Pendiente |
 | PR-13 | Usar una red cuyo DNS admite cifrado, con ISB activa | Las consultas permitidas salen cifradas | RF-05 | Pendiente |
+
+"Pendiente" se refiere al móvil real.
+
+## Resultados automáticos de la versión 0.4.0
+
+Ejecución [51184821471](https://github.com/1eduportela/ISB---Infinite-Scroll-Blocker/actions/runs/51184821471), en API 26, 30 y 35, con el APK de pruebas:
+
+| Comprobación | Resultado |
+|---|---|
+| `x.com`, `www.instagram.com`, `www.tiktok.com` y `www.youtube.com` no resuelven | Correcto |
+| `wikipedia.org`, `www.google.com` y `netflix.com` resuelven | Correcto |
+| YouTube no queda en pantalla al abrirlo | Correcto, con reservas: no se comprueba que llegara a abrirse |
+| 7 pruebas unitarias | Correcto |
+| El APK de publicación lleva la firma privada | Correcto |
 
 ## Casos unitarios mínimos
 
