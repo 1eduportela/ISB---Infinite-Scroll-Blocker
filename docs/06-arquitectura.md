@@ -46,7 +46,7 @@ flowchart TD
 
 - **Detección de instalaciones:** desde Android 8, `PACKAGE_ADDED` no llega a receptores declarados en el manifiesto. Se registra en tiempo de ejecución desde el servicio, y `ReviewJob` cubre los huecos.
 - **VPN siempre activa sin modo estricto:** el modo que bloquea conexiones fuera de la VPN cortaría internet, porque ISB solo encamina el DNS. Por eso se fija con `lockdownEnabled = false`.
-- **DNS privado:** se fija el modo automático y se impide cambiarlo con `DISALLOW_CONFIG_PRIVATE_DNS`.
+- **DNS privado:** se fija el modo automático y se impide cambiarlo con `DISALLOW_CONFIG_PRIVATE_DNS`. Ambas opciones existen desde Android 10. Android 8 no tiene este ajuste y en Android 9 no se puede fijar (R-11).
 - **Restablecimiento de fábrica:** no se restringe.
 
 ## Activación

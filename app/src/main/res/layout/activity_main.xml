@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAppearance="@android:style/TextAppearance.Material.Headline" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/development_notice"
+            android:textAppearance="@android:style/TextAppearance.Material.Body1" />
+
+        <TextView
+            style="@style/StatusTitle"
+            android:text="@string/layer_apps" />
+
+        <TextView
+            style="@style/StatusValue"
+            android:text="@string/status_not_available" />
+
+        <TextView
+            style="@style/StatusTitle"
+            android:text="@string/layer_web" />
+
+        <TextView
+            style="@style/StatusValue"
+            android:text="@string/status_not_available" />
+
+        <TextView
+            style="@style/StatusTitle"
+            android:text="@string/layer_owner" />
+
+        <TextView
+            android:id="@+id/status_owner"
+            style="@style/StatusValue" />
+
+        <TextView
+            android:id="@+id/device_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:textAppearance="@android:style/TextAppearance.Material.Caption" />
+    </LinearLayout>
+</ScrollView>

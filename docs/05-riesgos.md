@@ -14,6 +14,7 @@ Probabilidad (P) e impacto (I): 1 bajo, 2 medio, 3 alto. Nivel = P x I.
 | R-08 | Se bloquean servicios ajenos por dominios compartidos | 2 | 2 | 4 | Coincidencia por dominio completo y prueba PR-06 |
 | R-09 | Se pierde la clave de firma y no se puede actualizar | 1 | 3 | 3 | Copia segura en manos del propietario |
 | R-10 | Una versión nueva de Android cambia estas políticas | 1 | 3 | 3 | Repetir el plan de pruebas antes de actualizar |
+| R-11 | En Android 8 y 9 no se puede impedir por política que se cambie el DNS privado (existe desde Android 9) | 2 | 2 | 4 | Limitación documentada; prueba específica en Android 9 |
 
 ## Límite conocido
 

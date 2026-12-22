@@ -2,7 +2,9 @@
 
 Aplicación Android nativa, escrita en Java, que bloquea X, Instagram, TikTok y YouTube en el móvil donde se instala. Bloquea sus apps, su reinstalación y sus webs. No tiene pausas ni excepciones: la única salida prevista es desinstalar ISB.
 
-> **Estado:** fase 1, planificación. Todavía no hay código ni APK.
+> **Estado:** fase 2, base del proyecto. La app muestra su estado, pero todavía no bloquea nada.
+
+Compatible con Android 8 (API 26) o superior.
 
 ## Cómo funcionará
 
@@ -20,6 +22,12 @@ El filtro funciona dentro del móvil. ISB no usa servidores propios ni envía da
 - ISB necesita ser **Device Owner**. Se activa por ADB desde un ordenador y el móvil no puede tener cuentas configuradas, lo que suele obligar a restablecerlo de fábrica.
 - Haz una copia de seguridad antes.
 - Prueba primero en un emulador o en un móvil secundario.
+
+## Descargar el APK de pruebas
+
+En GitHub, abre **Actions**, entra en la última ejecución correcta y descarga `isb-debug-apk`. Es un ZIP con el APK dentro.
+
+Para compilarlo en tu ordenador: `./gradlew assembleDebug`, con JDK 17 y el SDK de Android.
 
 ## Documentación
 

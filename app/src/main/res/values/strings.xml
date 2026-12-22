@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ISB</string>
+    <string name="development_notice">Versión de desarrollo. Todavía no bloquea nada.</string>
+    <string name="layer_apps">Bloqueo de apps</string>
+    <string name="layer_web">Bloqueo de webs</string>
+    <string name="layer_owner">Device Owner</string>
+    <string name="status_not_available">Aún no disponible en esta versión</string>
+    <string name="status_active">Activo</string>
+    <string name="status_inactive">No activo</string>
+    <string name="device_info">ISB %1$s · Android %2$s (API %3$d)</string>
+</resources>
