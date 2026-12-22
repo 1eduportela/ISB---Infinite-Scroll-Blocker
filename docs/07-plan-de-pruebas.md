@@ -24,6 +24,7 @@
 | PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | Pendiente |
 | PR-11 | Cambiar entre wifi y datos móviles | Internet y bloqueo siguen funcionando | RF-05 | Pendiente |
 | PR-12 | Usar el móvil 24 horas | Menos de un 5 % de batería atribuido a ISB | RNF-05 | Pendiente |
+| PR-13 | Usar una red cuyo DNS admite cifrado, con ISB activa | Las consultas permitidas salen cifradas | RF-05 | Pendiente |
 
 ## Casos unitarios mínimos
 

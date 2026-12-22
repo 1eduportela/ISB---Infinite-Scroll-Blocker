@@ -2,6 +2,20 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 005 - 2026-12-22 - Las consultas permitidas vuelven a Android
+
+**Fase:** 3, corte de conexión
+
+**Hecho**
+
+- ISB ya no envía por su cuenta las consultas permitidas. Se las devuelve a Android, que decide si las cifra (D-11, idea del propietario). Requiere Android 10; en Android 8 y 9 sigue como antes.
+- El propietario ha instalado la versión 0.2.0 en su móvil con Android 15. Play Protect o el fabricante bloqueó la instalación al principio.
+- Añadidos los riesgos R-12 y R-13.
+
+**Pruebas:** el resultado de los emuladores está en la pestaña Actions. Falta comprobar el cifrado en una red que lo admita (PR-13).
+
+**Siguiente paso:** clave de firma privada y pruebas en el móvil real.
+
 ## 004 - 2026-12-22 - Corrección de la compilación
 
 **Fase:** 5, pruebas

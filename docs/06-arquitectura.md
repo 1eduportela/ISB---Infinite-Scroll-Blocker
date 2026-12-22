@@ -28,7 +28,7 @@ flowchart TD
 1. La VPN anuncia una dirección DNS propia y solo encamina el tráfico hacia ella.
 2. El móvil envía ahí la consulta.
 3. Si el dominio está bloqueado, ISB responde `NXDOMAIN` (no existe).
-4. Si no lo está, ISB la reenvía al DNS de la red y devuelve la respuesta.
+4. Si no lo está, ISB se la devuelve a Android (`DnsResolver`), que la resuelve en la red real y la cifra si esa red lo admite. En Android 8 y 9 no existe esa función, así que ISB pregunta directamente al DNS de la red, sin cifrar.
 5. El resto del tráfico no pasa por ISB.
 
 ## Notas de diseño
@@ -36,7 +36,7 @@ flowchart TD
 - **IPv6:** Android corta la familia IP que la VPN no menciona. Se permite de forma explícita con `allowFamily`.
 - **ISB fuera de su propia VPN:** se excluye con `addDisallowedApplication` para llegar al DNS real de la red.
 - **"Bloquear conexiones sin VPN" debe quedar desactivado:** esa opción de Ajustes cortaría internet, porque ISB solo encamina el DNS. "VPN siempre activada" sí se puede usar.
-- **DNS privado:** en modo automático, Android vuelve al DNS normal porque el filtro no admite el cifrado. Si se elige un proveedor a mano, evita el filtro, y la pantalla lo avisa.
+- **DNS privado:** en modo automático, Android habla sin cifrar con ISB, pero ese tramo no sale del móvil. Si se elige un proveedor a mano, evita el filtro, y la pantalla lo avisa.
 - **DNS cifrado del navegador:** se bloquean los proveedores más comunes y se responde a Firefox con su señal para no activarlo solo.
 - **Detección de instalaciones:** desde Android 8, `PACKAGE_ADDED` no llega a receptores del manifiesto. Lo registra `AppBlockerService` mientras está activo.
 - **Accesibilidad mínima:** solo recibe avisos de las apps de `BlockList` y tiene desactivada la lectura de pantalla (`canRetrieveWindowContent="false"`).

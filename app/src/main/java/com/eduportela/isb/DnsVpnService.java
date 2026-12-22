@@ -1,5 +1,6 @@
 package com.eduportela.isb;
 
+import android.annotation.TargetApi;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -8,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
+import android.net.DnsResolver;
 import android.net.LinkProperties;
 import android.net.Network;
 import android.net.VpnService;
@@ -38,7 +40,7 @@ public class DnsVpnService extends VpnService {
     private static final String CHANNEL = "status";
     private static final String LOCAL_ADDRESS = "10.111.222.1";
     private static final String LOCAL_DNS = "10.111.222.2";
-    private static final int MAX_PACKET = 4500;
+    private static final int MAX_PACKET = 8300;
     private static final int TIMEOUT_MS = 3000;
 
     private static volatile boolean running;
@@ -134,19 +136,56 @@ public class DnsVpnService extends VpnService {
     }
 
     private void forward(DnsPacket packet, FileOutputStream out) {
-        byte[] response = resolve(packet);
+        Network network = getSystemService(ConnectivityManager.class).getActiveNetwork();
+        if (network == null) {
+            reply(out, packet.failureResponse());
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            forwardToAndroid(packet, network, out);
+        } else {
+            byte[] response = resolveDirectly(packet, network);
+            reply(out, response != null ? response : packet.failureResponse());
+        }
+    }
+
+    /**
+     * Devuelve la consulta a Android, que la resuelve en la red real como si ISB no estuviera
+     * y decide si la cifra.
+     */
+    @TargetApi(Build.VERSION_CODES.Q)
+    private void forwardToAndroid(DnsPacket packet, Network network, FileOutputStream out) {
+        DnsResolver.getInstance().rawQuery(network, packet.query, DnsResolver.FLAG_EMPTY,
+                Runnable::run, null, new DnsResolver.Callback<byte[]>() {
+                    @Override
+                    public void onAnswer(byte[] answer, int code) {
+                        if (answer.length < 12 || answer.length > MAX_PACKET - 28) {
+                            reply(out, packet.failureResponse());
+                            return;
+                        }
+                        // La respuesta debe llevar el identificador de la pregunta original.
+                        answer[0] = packet.query[0];
+                        answer[1] = packet.query[1];
+                        reply(out, packet.wrap(answer, answer.length));
+                    }
+
+                    @Override
+                    public void onError(DnsResolver.DnsException error) {
+                        reply(out, packet.failureResponse());
+                    }
+                });
+    }
+
+    private void reply(FileOutputStream out, byte[] response) {
         try {
-            write(out, response != null ? response : packet.failureResponse());
+            write(out, response);
         } catch (IOException e) {
             Log.i(TAG, "Respuesta descartada: VPN cerrada");
         }
     }
 
-    /** Pregunta a los DNS de la red actual, en orden. */
-    private byte[] resolve(DnsPacket packet) {
-        ConnectivityManager connectivity = getSystemService(ConnectivityManager.class);
-        Network network = connectivity.getActiveNetwork();
-        LinkProperties link = network == null ? null : connectivity.getLinkProperties(network);
+    /** Android 8 y 9: pregunta sin cifrar a los DNS de la red actual, en orden. */
+    private byte[] resolveDirectly(DnsPacket packet, Network network) {
+        LinkProperties link = getSystemService(ConnectivityManager.class)
+                .getLinkProperties(network);
         if (link == null) {
             return null;
         }
