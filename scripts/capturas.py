@@ -34,6 +34,8 @@ def shot(name):
 
 
 def nodes():
+    # Mientras lee la pantalla, uiautomator pausa los servicios de accesibilidad: el texto
+    # puede decir "No activo" aunque la imagen, tomada antes, muestre "Activo".
     for _ in range(4):
         shell("uiautomator dump /sdcard/ui.xml")
         xml = shell("cat /sdcard/ui.xml")
@@ -81,6 +83,7 @@ def spanish():
     shell("settings put global window_animation_scale 0")
     shell("settings put global transition_animation_scale 0")
     shell("settings put global animator_duration_scale 0")
+    shell("settings put global heads_up_notifications_enabled 0")
     # Barra de estado limpia.
     shell("settings put global sysui_demo_allowed 1")
     demo = "am broadcast -a com.android.systemui.demo -e command"
@@ -93,14 +96,19 @@ def open_isb():
     time.sleep(2)
 
 
-def open_accessibility():
-    shell("am start -W -a android.settings.ACCESSIBILITY_SETTINGS")
+def settings(args):
+    # Sin esto, Ajustes puede volver a mostrar la pantalla anterior.
+    shell("am force-stop com.android.settings")
+    shell(f"am start -W -a {args}")
     time.sleep(2)
+
+
+def open_accessibility():
+    settings("android.settings.ACCESSIBILITY_SETTINGS")
 
 
 def app_info():
-    shell(f"am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:{APP}")
-    time.sleep(2)
+    settings(f"android.settings.APPLICATION_DETAILS_SETTINGS -d package:{APP}")
 
 
 spanish()
@@ -150,14 +158,15 @@ open_isb()
 shot("12-todo-activo")
 
 # 3. Una red bloqueada.
-shell("am start -a android.settings.VPN_SETTINGS")
+settings("android.settings.VPN_SETTINGS")
 shot("13-ajustes-vpn")
+tap(r"^ajustes$|^configuración$|^settings$", tries=2)
+shot("13b-opciones-vpn")
 if "package:" in shell("pm path com.google.android.youtube"):
     shell("monkey -p com.google.android.youtube -c android.intent.category.LAUNCHER 1")
-    for i in range(4):
+    for i in range(12):
         png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
-        (OUT / f"14-app-cerrada-{i}.png").write_bytes(png)
-        time.sleep(0.3)
+        (OUT / f"14-app-cerrada-{i:02d}.png").write_bytes(png)
 
 # 4. DNS privado que evita el filtro.
 shell("settings put global private_dns_specifier dns.example")
