@@ -19,7 +19,7 @@
 | PR-05 | Abrir las cuatro webs en Chrome, Firefox y el navegador del fabricante | No cargan | RF-04, RF-08 | Superada según el propietario; falta anotar qué navegadores |
 | PR-06 | Usar Netflix, Gmail, WhatsApp, Google Maps y la app del banco | Funcionan con normalidad | RF-05 | Sin problemas según el propietario; falta anotar qué apps |
 | PR-07 | Reiniciar el móvil | El bloqueo vuelve sin abrir ISB | RF-03, RNF-06 | Superada según el propietario |
-| PR-08 | Poner un DNS privado a mano | ISB lo avisa en pantalla | RF-07 | Pendiente |
+| PR-08 | Poner un DNS privado a mano | ISB lo avisa en pantalla | RF-07 | Superada en emulador (API 35); falta en móvil |
 | PR-09 | Activar "VPN siempre activada" en Ajustes | Internet y bloqueo siguen funcionando | RF-06 | Pendiente |
 | PR-10 | Instalar desde cero siguiendo solo la pantalla | Queda activo sin ayuda ni ordenador | RF-12 | **No superada:** hizo falta ayuda para descargar, instalar y activar accesibilidad |
 | PR-11 | Cambiar entre wifi y datos móviles | Internet y bloqueo siguen funcionando | RF-05 | Pendiente |
@@ -36,7 +36,7 @@ Ejecución [51184821471](https://github.com/1eduportela/ISB---Infinite-Scroll-Bl
 |---|---|
 | `x.com`, `www.instagram.com`, `www.tiktok.com` y `www.youtube.com` no resuelven | Correcto |
 | `wikipedia.org`, `www.google.com` y `netflix.com` resuelven | Correcto |
-| YouTube no queda en pantalla al abrirlo | Correcto, con reservas: no se comprueba que llegara a abrirse |
+| YouTube no queda en pantalla al abrirlo | Correcto. Las capturas del 2026-12-26 en API 35 confirman que se abre y se cierra |
 | 7 pruebas unitarias | Correcto |
 | El APK de publicación lleva la firma privada | Correcto |
 

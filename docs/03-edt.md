@@ -25,6 +25,7 @@
 | 5.2 | Pruebas en móvil real | Informe | Todos | En curso |
 | **6** | **Cierre** | | | |
 | 6.1 | Firma con clave privada | `isb-release-apk` y documento 09 | RNF-08 | Hecho |
-| 6.2 | Versión 1.0, manual de usuario y cierre | APK, manual e informe final | - | Pendiente |
+| 6.2 | Manual de uso con capturas | Documento 12 y `scripts/capturas.py` | RF-12 | Hecho |
+| 6.3 | Versión 1.0 y cierre | APK e informe final | - | Pendiente |
 
 "Hecho" indica que está programado. La aceptación depende del [plan de pruebas](07-plan-de-pruebas.md).

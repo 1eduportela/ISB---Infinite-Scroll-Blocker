@@ -14,7 +14,7 @@
 | El enlace abre la app de GitHub | Android asocia los enlaces a la app | Copiarlo y pegarlo en Chrome |
 | No aparece un botón de descarga | Se descarga tocando el nombre, con la sesión iniciada en el navegador | Iniciar sesión en github.com en Chrome |
 | Google bloquea la instalación | Play Protect desconfía de una app externa que pide accesibilidad | Más detalles > Instalar de todas formas |
-| Accesibilidad no se deja activar | "Ajuste restringido" en apps de fuera de Play Store | Ver el procedimiento siguiente |
+| Accesibilidad no se deja activar | Restricción de Android a apps de fuera de Play Store. En Android 15 el aviso dice "Se ha denegado el acceso a la aplicación" | Ver el procedimiento siguiente |
 | No deja instalar encima | La firma es distinta a la de la versión instalada | Desinstalar primero. Solo debe pasar al cambiar de la clave de pruebas a la privada |
 
 **Permitir el ajuste restringido.** El orden importa, porque la opción no aparece hasta que se intenta una vez:
@@ -32,6 +32,8 @@ Al desinstalar ISB se pierde este permiso y hay que repetirlo. Al actualizar enc
 - **No hacía falta un DNS externo.** Desde Android 10, `DnsResolver` permite devolver la consulta al sistema, que conserva su cifrado. La idea fue del propietario (D-11).
 - **Lint no reconoce las VPN** al validar `systemExempted`, aunque Android sí las admite.
 - **Un emulador en cada commit** permite detectar fallos sin depender del móvil, pero no sustituye al móvil real: no reproduce Play Protect, los ajustes restringidos ni los cambios de cada marca.
+
+- **Leer la pantalla con `uiautomator` pausa la accesibilidad.** Durante las capturas, ISB parecía inactiva en el texto y activa en la imagen. No era un fallo de la app.
 
 ## Firma y publicación
 

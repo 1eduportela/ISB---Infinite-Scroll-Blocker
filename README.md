@@ -13,9 +13,11 @@ Compatible con Android 8 (API 26) o superior.
 3. Pulsa **Activar bloqueo** y acepta la VPN. Desde ese momento las cuatro redes se quedan sin conexión.
 4. Recomendado: pulsa **Abrir Accesibilidad** y activa ISB, para que además cierre las apps al abrirlas.
 
+**Con capturas y solución de problemas:** [manual de uso](docs/12-manual-de-uso.md).
+
 Las versiones siguientes se instalan encima, sin desinstalar.
 
-**Si Accesibilidad no se deja activar** (Android 13 o superior): inténtalo una vez, cierra el aviso, ve a Ajustes > Aplicaciones > ISB > menú ⋮ > **Permitir ajustes restringidos** y repítelo. Hay más soluciones en las [lecciones aprendidas](docs/11-lecciones-aprendidas.md).
+**Si Accesibilidad no se deja activar** (Android 13 o superior): inténtalo una vez, cierra el aviso, ve a Ajustes > Aplicaciones > ISB > menú ⋮ > **Permitir ajustes restringidos** y repítelo. Los demás problemas con permisos están en el [manual](docs/12-manual-de-uso.md#6-problemas-con-los-permisos).
 
 ## Seguridad
 
@@ -61,6 +63,7 @@ El filtro funciona dentro del móvil. ISB no usa servidores propios, no guarda l
 9. [Firma de la aplicación](docs/09-firma.md)
 10. [Seguridad](docs/10-seguridad.md)
 11. [Lecciones aprendidas](docs/11-lecciones-aprendidas.md)
+12. [Manual de uso](docs/12-manual-de-uso.md)
 
 El avance de cada commit está en la [bitácora](BITACORA.md).
 

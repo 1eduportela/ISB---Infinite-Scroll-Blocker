@@ -2,6 +2,24 @@
 
 Una entrada por commit, de la más reciente a la más antigua.
 
+## 009 - 2026-12-26 - Manual de uso con capturas
+
+**Fase:** 6, cierre (EDT 6.2)
+
+**Hecho**
+
+- Manual de uso con capturas reales de Android 15 en español.
+- Apartado de problemas con los permisos y registro para anotar los que surjan.
+- Las capturas se regeneran a mano desde Actions con "Capturas del manual".
+
+**Pruebas:** en el emulador con API 35 se han recorrido la activación completa, incluida la denegación de accesibilidad y su solución, y el aviso del DNS privado. Las imágenes confirman que YouTube se abre y se cierra.
+
+**Pendiente**
+
+- La ayuda de la app habla de "ajuste restringido", pero Android 15 muestra "Se ha denegado el acceso a la aplicación". Conviene corregir el texto en la próxima versión.
+- El mensaje "Bloqueado por ISB" no se ve en las capturas al cerrar una app. Hay que comprobarlo en el móvil real.
+- Anotar el modelo del móvil del propietario.
+
 ## 008 - 2026-12-22 - Bloqueo confirmado en el móvil real
 
 **Fase:** 5, pruebas
